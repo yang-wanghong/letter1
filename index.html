@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>晚上好，明倩</title>
+<meta name="description" content="从周天晚上到周五下午，这一周我每天都想跟你说点什么。" />
+<meta property="og:title" content="晚上好，明倩" />
+<meta property="og:description" content="从周天晚上到周五下午，这一周我每天都想跟你说点什么。" />
+<meta property="og:image" content="assets/call.jpg" />
+<meta name="theme-color" content="#f8f2e7" />
+<link rel="preconnect" href="https://miaoda.feishu.cn" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" />
+<style>
+:root{
+  --paper:#f8f2e7;
+  --paper-deep:#f1e7d5;
+  --ink:#2b2620;
+  --ink-soft:#5c5449;
+  --muted:#8a7d6c;
+  --line:rgba(43,38,32,.14);
+  --accent:#ac5638;
+  --gold:#c39a55;
+  --night:#121828;
+  --serif:"Noto Serif SC","Songti SC","SimSun",ui-serif,Georgia,serif;
+  --sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--serif);
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 620px at 82% -8%, #fdf6e6 0%, rgba(253,246,230,0) 62%),
+    radial-gradient(900px 520px at -6% 18%, rgba(195,154,85,.12) 0%, rgba(195,154,85,0) 60%),
+    radial-gradient(1000px 700px at 50% 108%, rgba(172,86,56,.07) 0%, rgba(172,86,56,0) 60%),
+    var(--paper);
+  -webkit-font-smoothing:antialiased;
+  line-height:2.05;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 40%, rgba(255,255,255,.35) 0%, rgba(120,95,60,.05) 100%);
+  z-index:0;
+}
+::selection{background:rgba(195,154,85,.34)}
+
+.progress{position:fixed; top:0; left:0; right:0; height:2px; z-index:60; background:rgba(43,38,32,.06)}
+.progress span{display:block; height:100%; width:100%; transform:scaleX(0); transform-origin:0 50%; background:linear-gradient(90deg,var(--gold),var(--accent)); transition:transform .12s linear}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative; z-index:1; max-width:1240px; margin:0 auto; min-height:100svh;
+  display:grid; grid-template-columns:1.02fr .98fr; align-items:center; gap:clamp(28px,6vw,72px);
+  padding:clamp(46px,8vh,96px) clamp(22px,6vw,64px);}
+.hero-copy{position:relative}
+.eyebrow{font-family:var(--sans); font-size:12px; letter-spacing:.42em; color:var(--muted); margin:0 0 clamp(20px,4vh,34px); display:flex; align-items:center; gap:12px}
+.eyebrow::after{content:""; width:clamp(30px,8vw,70px); height:1px; background:var(--line)}
+h1{font-size:clamp(30px,4.6vw,58px); line-height:1.5; font-weight:700; letter-spacing:.03em; margin:0 0 clamp(20px,4vh,32px)}
+h1 .thin{font-weight:400; color:var(--ink-soft)}
+.hero-sub{font-size:clamp(14.5px,1.15vw,17px); color:var(--ink-soft); line-height:2.1; margin:0; max-width:26em}
+.hero-sub .dot{color:var(--gold); padding:0 .3em}
+.scroll-hint{margin-top:clamp(36px,7vh,64px); display:inline-flex; align-items:center; gap:12px; font-family:var(--sans); font-size:11.5px; letter-spacing:.3em; color:var(--muted)}
+.scroll-hint i{display:block; width:1px; height:38px; background:linear-gradient(180deg,var(--line),rgba(43,38,32,.5)); animation:drop 2.6s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:scaleY(.55);transform-origin:50% 0;opacity:.5}50%{transform:scaleY(1);opacity:1}}
+
+.hero-figure{position:relative; margin:0}
+.hero-figure .frame{position:relative; border-radius:999px 999px 14px 14px; overflow:hidden; aspect-ratio:4/5; background:var(--paper-deep); box-shadow:0 26px 60px -30px rgba(43,38,32,.55), 0 2px 0 rgba(255,255,255,.5) inset}
+.hero-figure img{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02)}
+.hero-figure .frame::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(248,242,231,.22) 0%,rgba(248,242,231,0) 34%,rgba(43,38,32,.16) 100%)}
+.hero-figure .outline{position:absolute; inset:-14px; border:1px solid rgba(43,38,32,.18); border-radius:999px 999px 22px 22px; pointer-events:none}
+.hero-figure figcaption{margin-top:22px; text-align:center; font-family:var(--sans); font-size:11.5px; letter-spacing:.26em; color:var(--muted)}
+.glow{position:absolute; border-radius:50%; filter:blur(46px); z-index:-1; pointer-events:none}
+.g1{width:280px;height:280px; left:-60px; top:6%; background:rgba(195,154,85,.16); animation:float 16s ease-in-out infinite}
+.g2{width:220px;height:220px; right:-40px; bottom:12%; background:rgba(172,86,56,.10); animation:float 21s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(12px,-26px,0)}}
+
+/* ---------- 正文 ---------- */
+main{position:relative; z-index:1}
+.wrap{max-width:730px; margin:0 auto; padding:0 clamp(22px,5vw,28px)}
+.sec{padding:clamp(58px,9.5vh,104px) 0}
+.sec-head{display:flex; align-items:baseline; gap:16px; margin:0 0 clamp(26px,4vh,40px)}
+.sec-head .num{font-family:var(--sans); font-size:11px; letter-spacing:.34em; color:var(--gold); white-space:nowrap}
+.sec-head .rule{flex:1; height:1px; background:linear-gradient(90deg,var(--line) 0%,rgba(43,38,32,0) 100%); transform:translateY(-4px)}
+.sec h2{font-size:clamp(20px,2.3vw,26px); font-weight:600; letter-spacing:.04em; margin:0 0 clamp(22px,3.4vh,34px)}
+p{font-size:clamp(16.2px,1.05vw + .55rem,18.6px); margin:0 0 1.55em; color:var(--ink)}
+p.soft{color:var(--ink-soft)}
+p:last-child{margin-bottom:0}
+.lead{font-size:clamp(18px,1.5vw,21px); line-height:1.95; color:var(--ink); letter-spacing:.01em}
+
+/* 一周时间线 */
+.week{list-style:none; margin:0; padding:0}
+.day{position:relative; padding:0 0 clamp(30px,4.5vh,44px) 30px; border-left:1px solid var(--line); margin-left:6px}
+.day:last-child{border-left-color:transparent; padding-bottom:0}
+.day::before{content:""; position:absolute; left:-6.5px; top:10px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--gold); box-shadow:0 0 0 5px rgba(195,154,85,.12)}
+.day .date{font-family:var(--sans); font-size:11.5px; letter-spacing:.26em; color:var(--gold); display:block; margin-bottom:4px}
+.day .title{font-size:clamp(17px,1.4vw,19px); font-weight:600; letter-spacing:.05em; display:block; margin-bottom:12px}
+.day p{margin:0 0 1.25em}
+.day p:last-child{margin-bottom:0}
+.day.quiet .title{font-weight:400; color:var(--muted); letter-spacing:.14em}
+
+/* 夜色卡片：AI 与宇宙 */
+.night{position:relative; margin:clamp(20px,4vh,34px) 0 clamp(56px,9vh,96px);
+  padding:clamp(38px,7vw,68px) clamp(26px,6vw,60px); border-radius:28px;
+  background:
+    radial-gradient(700px 340px at 78% 0%, rgba(96,120,180,.22), rgba(96,120,180,0) 60%),
+    radial-gradient(500px 300px at 6% 100%, rgba(195,154,85,.12), rgba(195,154,85,0) 62%),
+    var(--night);
+  color:#efe6d4; overflow:hidden; box-shadow:0 40px 80px -50px rgba(18,24,40,.9)}
+.night::before{content:""; position:absolute; inset:0; pointer-events:none; opacity:.55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, rgba(255,255,255,.75), transparent),
+    radial-gradient(1.2px 1.2px at 33% 62%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.8px 1.8px at 58% 26%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1.1px 1.1px at 74% 74%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1.4px 1.4px at 88% 38%, rgba(255,255,255,.65), transparent),
+    radial-gradient(1.2px 1.2px at 46% 88%, rgba(255,255,255,.45), transparent),
+    radial-gradient(1px 1px at 24% 46%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1.6px 1.6px at 66% 56%, rgba(255,255,255,.4), transparent)}
+.night .tag{font-family:var(--sans); font-size:11px; letter-spacing:.34em; color:rgba(239,230,212,.55); margin:0 0 1.6em}
+.night h3{font-size:clamp(19px,2.4vw,23px); font-weight:600; letter-spacing:.06em; margin:0 0 1.4em; color:#f4ecdb}
+.night p{color:rgba(239,230,212,.88); position:relative}
+.night p.q{color:#f4ecdb; font-size:clamp(17px,2vw,20px); line-height:2; letter-spacing:.02em; border-top:1px solid rgba(239,230,212,.14); border-bottom:1px solid rgba(239,230,212,.14); padding:1.2em 0; margin:1.6em 0}
+
+/* 结尾 */
+.ending{padding-top:clamp(40px,6vh,60px)}
+.ending-figure{margin:clamp(46px,8vh,74px) 0 0}
+.ending-figure img{width:100%; display:block; border-radius:18px; box-shadow:0 30px 60px -44px rgba(43,38,32,.8)}
+.ending-figure figcaption{margin-top:16px; text-align:center; font-family:var(--sans); font-size:11.5px; letter-spacing:.26em; color:var(--muted)}
+
+.seal{margin:clamp(48px,8vh,72px) 0 0; border:1px dashed rgba(43,38,32,.26); border-radius:20px; background:rgba(255,255,255,.34); padding:clamp(26px,5vw,38px); text-align:center; cursor:pointer; transition:border-color .5s ease, background .5s ease; -webkit-tap-highlight-color:transparent}
+.seal:hover{border-color:rgba(172,86,56,.45); background:rgba(255,255,255,.55)}
+.seal .label{font-family:var(--sans); font-size:11px; letter-spacing:.34em; color:var(--muted); margin:0 0 14px}
+.seal .hint{font-size:clamp(15.5px,1.4vw,17px); color:var(--ink-soft); margin:0; letter-spacing:.08em}
+.seal .answer{max-height:0; overflow:hidden; opacity:0; transition:max-height .8s cubic-bezier(.2,.7,.2,1), opacity .6s ease .1s, margin .8s ease; margin:0}
+.seal .answer p{font-size:clamp(19px,2.4vw,24px); color:var(--accent); letter-spacing:.06em; margin:0; line-height:1.9}
+.seal.open{background:rgba(255,255,255,.6); border-color:rgba(172,86,56,.3); border-style:solid}
+.seal.open .hint{color:var(--muted); font-size:13.5px; letter-spacing:.16em}
+.seal.open .answer{max-height:220px; opacity:1; margin-top:20px}
+
+.sign{margin:clamp(52px,9vh,88px) 0 0; padding-bottom:clamp(60px,10vh,110px); display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap}
+.sign .who{font-size:15px; color:var(--ink-soft); letter-spacing:.1em; line-height:2.1; text-align:right; margin-left:auto}
+.sign .who b{display:block; font-size:clamp(17px,2vw,20px); color:var(--ink); letter-spacing:.14em; font-weight:600}
+.sign .mark{width:38px; height:38px; border-radius:7px; border:1px solid rgba(172,86,56,.5); display:grid; place-items:center; color:var(--accent); font-size:15px; transform:rotate(-4deg); opacity:.85}
+
+[data-reveal]{opacity:0; transform:translateY(22px); transition:opacity 1s cubic-bezier(.2,.6,.2,1), transform 1s cubic-bezier(.2,.6,.2,1)}
+[data-reveal].in{opacity:1; transform:none}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr; min-height:auto; padding-top:clamp(64px,12vh,96px); gap:0}
+  .hero-figure{margin-top:clamp(38px,7vh,56px); max-width:min(78vw,330px); margin-left:auto; margin-right:auto}
+  .hero-figure figcaption{display:none}
+  .scroll-hint{display:none}
+  .night{border-radius:22px}
+  .sign{flex-direction:column; align-items:flex-start}
+  .sign .who{text-align:left; margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1 !important; transform:none !important; transition:none}
+  .glow,.scroll-hint i{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<!-- ===== 首屏 ===== -->
+<header class="hero">
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+
+  <div class="hero-copy">
+    <p class="eyebrow">写给明倩 · 12.13 – 12.18</p>
+    <h1>晚上好，<span class="thin">明倩。</span></h1>
+    <p class="hero-sub">
+      从周天晚上，到周五下午<span class="dot">·</span><br>
+      这一周，我每天都想跟你说点什么
+    </p>
+    <div class="scroll-hint"><i></i><span>往下走</span></div>
+  </div>
+
+  <figure class="hero-figure">
+    <div class="outline" aria-hidden="true"></div>
+    <div class="frame">
+      <img src="assets/call.jpg" alt="夜晚书桌上，手机亮着视频通话的暖光" />
+    </div>
+    <figcaption>第一次，周天晚上一直连线</figcaption>
+  </figure>
+</header>
+
+<main>
+<!-- ===== 一 · 这一周 ===== -->
+<section class="sec wrap">
+  <div class="sec-head" data-reveal>
+    <span class="num">一</span><h2>这一周</h2><span class="rule"></span>
+  </div>
+
+  <ul class="week">
+    <li class="day" data-reveal>
+      <span class="date">周日 · 晚上</span>
+      <span class="title">乐器大赛和多出来的牵挂</span>
+      <p>今天晚上的乐器大赛，是不是还是很有趣的呀。我们还是第一次经历周天晚上一直连线的状态。我在做事情的时候，像是多了一层牵挂，感觉也是蛮奇妙的。还以为能到十点，没想到九点半就回去了。</p>
+      <p class="soft">不知道为什么，每次周天回学校的时候，心情总是烦闷的，可能是觉得周末自己什么都没有做、没有做正事。这样的情况从高中一直到现在，我还以为上了大学会好呢。</p>
+    </li>
+
+    <li class="day" data-reveal>
+      <span class="date">周一 · 早上</span>
+      <span class="title">新的一周，和一个人的小组</span>
+      <p>早上好，明倩。新的一周已经到来，今天也是要奋斗的一天呀：看两页英文文献，推进大创的进度……</p>
+      <p>今天上了一门课，叫做数据处理。老师布置了一个任务，下周一需要复现一篇文章的工作，然后汇报。本来是分组的，随机分组，但是我不认识那个人，所以我申请了一个人一组——不想在和他沟通上面花费太多时间，而且我觉得这件事两人做会比较抽象，不知道会不会摸鱼什么的，还是一个人的好。</p>
+    </li>
+
+    <li class="day" data-reveal>
+      <span class="date">周二 · 晚上</span>
+      <span class="title">三块钱的杂酱米线</span>
+      <p>晚上好呀，明倩 baby。今天没课诶。不知道你还记不记得，今早吃早点了哦：早上九点起来，然后吃一碗三块钱的杂酱米线，美滋滋 😋。</p>
+      <p>但是！感觉吃完米线回到宿舍就有点浪费时间了，我居然在看视频。然后看到十点钟开始看文章，看到 11:50 去吃饭……今天算是比较平常的一天，日程任务都完成了。</p>
+    </li>
+
+    <li class="day quiet" data-reveal>
+      <span class="date">周三</span>
+      <span class="title">平常的一天……</span>
+    </li>
+
+    <li class="day" data-reveal>
+      <span class="date">周四</span>
+      <span class="title">胆子有点过于肥嘟嘟的老师</span>
+      <p>张董事长居然提前让我们放学看，简直就是 Amazing！我还是第一次见这么牛的老师。话说胆子是不是有点过于肥嘟嘟的了，毕竟教室都有监控，而且明确老师是不可以允许提前放的，她倒好，上了 20 分钟直接给放了。我的天哪，上大学以来的头一次，简直牛大了！</p>
+      <p class="soft">哦，对，今天任务依旧完成。</p>
+    </li>
+
+    <li class="day" data-reveal>
+      <span class="date">周五 · 下午四点</span>
+      <span class="title">两个不知道的快递</span>
+      <p>现在是周五的下午四点，我已经回到家了。中午拿快递的时候，意外有两个我不知道的快递，我仔细检查过，确实是我的。我看着地址，猜到了——就你小明倩，毕竟我家的地址只有你知道，我还是很机智的对吧。</p>
+      <p>然后呢，出乎意料的是，中午居然给我打电话了呀，还刚好告诉我说给我买了面包。哈哈哈哈，其实当我意识到你中午给我打电话的时候，我就隐约猜到宝宝要说快递的事情了。啧啧啧，不愧是我。</p>
+    </li>
+  </ul>
+</section>
+
+<!-- ===== 二 · AI 与宇宙 ===== -->
+<div class="wrap">
+  <div class="night">
+    <p class="tag" data-reveal>周五下午 · 想到哪里说哪里</p>
+    <h3 data-reveal>关于 AI，还有宇宙的边缘</h3>
+    <p data-reveal>最近，总是能看见关于 AI 的视频，特别是 GPT 6.3，好多视频都在说它多么多么厉害……至于有多厉害呢，宝宝可以去搜一下看看，简直是有点“匪夷所思”。</p>
+    <p data-reveal>其实它能做到的事情，并没有超过我对人类科技的认知，比如把碎纸机的碎纸给它扫描一遍，它就能复原等等。可是我看见的视频中，有不少博主对此都感到焦虑。我想，根本的原因是发展得太快了，人们的感叹已经从“啊，AI 原来还可以做这个”，变成了“啊，为什么 AI 能做这个”。</p>
+    <p data-reveal>目前 AI 的进步还是需要依靠人类，宝宝，就是说，AI 的更新换代还需要人类的帮助。但是目前的趋势是，AI 可以帮助自己研究自己。或许目前 AI 在换代 AI 的任务中只有一小部分处理，但是未来呢？可以想象的是，当出现一个临界点的时候：AI 的更新换代不需要人类了，旧 AI 能自己研究出更好的 AI，就这样正向反馈，AI 会不会出现一种爆发式的增长？</p>
+    <p data-reveal>我看见有一个企业家说，会出现的，并且预测就在明年。甚至我看有这样的声音：人类出现的意义就是，创造出 AI。AI 在科研领域已经带来了足够的震撼，最著名的当然是黎曼猜想的证明——人类历史上一百多年的数学问题，在 AI 的帮助下被证明了。甚至有人说，AI 以后会毁了人类文明，被 AI 奴役等等。</p>
+    <p class="q" data-reveal>你知道吗，我总觉得 AI 的革命在人类历史上将会是浓墨重彩的一笔，是像工业革命那般的改变——或许我该说，是会比那更加震撼的改变。工业革命的影响边界是机械效率，那 AI 革命的边界是什么？会是物理学的边界吗？有生之年，AI 能否带领人类窥探到宇宙的边缘呢？</p>
+  </div>
+</div>
+
+<!-- ===== 结尾 ===== -->
+<section class="sec wrap ending">
+  <p class="lead" data-reveal>这一周很平常，一天一天地过。</p>
+  <p data-reveal>但每天的任务，我都记下来了；想跟你说的话，也记下来了。</p>
+
+  <figure class="ending-figure" data-reveal>
+    <img src="assets/cosmos.jpg" alt="夜晚从窗台望向银河，摊开的书和一杯热茶" />
+    <figcaption>想和你一起看看的，还有很远的东西</figcaption>
+  </figure>
+
+  <div class="seal" id="seal" role="button" tabindex="0" aria-expanded="false">
+    <p class="label">这周的事，先收在这里</p>
+    <p class="hint">如果你想，可以点开它</p>
+    <div class="answer">
+      <p>这一周，任务都完成了。</p>
+    </div>
+  </div>
+
+  <div class="sign">
+    <div class="mark" aria-hidden="true">阳</div>
+    <div class="who">
+      <b>写给明倩的人</b>
+      2026 年 12 月 18 日
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(function () {
+  var bar = document.getElementById('bar');
+  var ticking = false;
+  function update() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, window.scrollY / h) : 0;
+    bar.style.transform = 'scaleX(' + p + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+
+(function () {
+  var items = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+
+(function () {
+  var seal = document.getElementById('seal');
+  if (!seal) return;
+  function toggle() {
+    var open = seal.classList.toggle('open');
+    seal.setAttribute('aria-expanded', open ? 'true' : 'false');
+    seal.querySelector('.label').textContent = open ? '打开之后' : '这周的事，先收在这里';
+    seal.querySelector('.hint').textContent = open ? '（可以再合上）' : '如果你想，可以点开它';
+  }
+  seal.addEventListener('click', toggle);
+  seal.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+})();
+</script>
+</body>
+</html>
